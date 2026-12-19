@@ -1,20 +1,19 @@
-# Antibiotic tolerance is assigned from the starting inoculum wherever killing reaches the assay floor
+# Measurement limits constrain rifampicin tolerance classification in clinical *Mycobacterium tuberculosis* isolates
 
-Every clinical microbiologist knows a culture taken after antibiotics have
-started is not evidence of sterility. The field's answer was to stop asking
-whether a culture went negative and to ask how far it fell — a fraction of the
-starting population, so that the starting population could not matter.
+Can a recorded survival fraction distinguish between tolerance categories?
+At the lower reporting limit, more than one category may be compatible with
+the same observation. An ambiguous label is not necessarily an incorrect one.
 
-This is a reanalysis of five published deposits showing that the fraction stops
-being a fraction once the population reaches the assay floor, and becomes a
-reading of the starting density instead.
+This study combines a clinical reanalysis with a prospective comparison in
+*Escherichia coli*. Five published datasets illustrate distinct measurement
+questions. They are not a systematic sample for estimating prevalence.
 
-In 217 clinical *M. tuberculosis* isolates carrying their authors' own tolerance
-classification: no isolate lacks the range to demonstrate a 99% kill, 33 of 217
-lack it for the 99.99% kill the classification uses, and all 33 are recorded as
-having failed. Eighteen isolates ended at the same unmeasurable floor and a
-single threshold on their starting density reproduces every tolerance label they
-were given.
+## Version 2.5
+
+The [analysis snapshot](https://github.com/piranfar/detection-floor-tolerance-endpoints/tree/e2eb539e9d02dd3397a29a540875cc01837b5675)
+contains the original analysis code and output tables. Version 2.5 updates
+the documentation and citation metadata, not the models or estimates.
+See the [table crosswalk](REPORTING.md) for the revised supplement.
 
 ## Layout
 
@@ -26,31 +25,25 @@ data/           the deposits, shared with version one
 version_one/    the first paper, complete and frozen
 ```
 
-The manuscript prose is not in this repository while the paper is under
-consideration at a journal. Everything the analysis needs is: `src/` builds
-every number, `results/tables/` holds them, `results/receipts/` records the
-software each stage ran under, and `results/figures/` holds the figure files
-the submission uses. `python run_all.py` regenerates all of it from
-`data/raw/`. The prose is restored here once the paper is published.
+The revised manuscript and journal correspondence are not part of this
+repository. The original output identifiers remain unchanged. Table and
+figure numbers in older documentation refer to the earlier manuscript.
 
 Two papers live here. This one is at the root; the earlier simulation study is
 in `version_one/`, self-contained, with its own copy of the modules the two once
 shared so that work here cannot retroactively alter what it reported. They share
 `data/` and nothing else.
 
-## Reproducing everything
+## Original analysis environment
 
 ```bash
 pip install -r requirements.txt
 python run_all.py
 ```
 
-Thirty-four stages, about five minutes. Each writes a table and a receipt
-recording the software versions it actually ran under, then two audit stages
-close the run: the first recomputes 174 pinned quantities from the tables they
-came from, and the second reads the table legends, the figure legends, Box 1
-and the Abstract that the first never sees. Both report anything that
-disagrees.
+The receipts in `results/receipts/` record software versions. The original
+manuscript checks use earlier display numbers and may require files not
+distributed here. They do not validate the revised Word documents.
 
 ```bash
 python -m src.audit_claims
@@ -77,19 +70,18 @@ script or manuscript section that uses it.
 
 ## Data
 
-Five openly licensed deposits, none generated for this study and none chosen
-after its result was known. `data/raw/SOURCES.json` records every external
+The five published deposits are distinct from the prospective observations
+reported in the accompanying supporting data. `data/raw/SOURCES.json` records each external
 source with its licence and whether its bytes may be redistributed; several are
 free to read but not to redistribute, and are registered by URL only.
 `src/fetch_external_data.py` retrieves what publishers serve openly.
 
 ## Citing this work
 
-If you use the code or the analyses, cite the manuscript; `CITATION.cff` carries
-the machine-readable form. If you use any of the deposits, cite their depositors
-rather than this repository — none of that data was generated here.
+Use `CITATION.cff` for this repository version and cite the original depositors
+for third-party data. The earlier preprint has a different title:
 
-Vahhab Piranfar. Rifampicin tolerance classification is bounded by assay detection floor among clinical *Mycobacterium tuberculosis* isolates. ORCID [0000-0003-3653-5739](https://orcid.org/0000-0003-3653-5739).
+Piranfar V. Rifampicin tolerance classification is bounded by assay detection floor among clinical *Mycobacterium tuberculosis* isolates [preprint]. SSRN; 2026. doi:[10.2139/ssrn.7533152](https://doi.org/10.2139/ssrn.7533152).
 
 ## Licence
 

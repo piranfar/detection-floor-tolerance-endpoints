@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 title: >-
-  Rifampicin tolerance classification is bounded by assay detection floor
-  among clinical Mycobacterium tuberculosis isolates
-message: If you use this code or these analyses, please cite this work.
+  Measurement limits constrain rifampicin tolerance classification in clinical
+  Mycobacterium tuberculosis isolates
+version: "2.5"
+message: Cite this repository version for the documentation and the analysis commit for the original outputs.
 authors:
   - family-names: Piranfar
     given-names: Vahhab
